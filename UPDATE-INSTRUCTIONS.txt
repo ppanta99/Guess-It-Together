@@ -1,36 +1,23 @@
-GUESS IT TOGETHER — VERSION 3.0
+GUESS IT TOGETHER — VERSION 4.0
+Image reliability and shared car-photo challenge
 
-UPDATE YOUR EXISTING GAME
-1. Extract this ZIP.
-2. Back up your existing server.js in GitHub, then upload this replacement server.js to the repository root and commit changes.
-3. Render: Manual Deploy > Deploy latest commit (if automatic deployment is disabled).
-4. Open https://guess-it-together.onrender.com and refresh the browser.
-Only server.js needs replacing. The existing package.json, build command and start command stay unchanged. Existing rooms are cleared by the deployment.
+INSTALL
+1. Extract this ZIP. Upload ONLY server.js to the root of your existing GitHub repository, replacing the old server.js.
+2. Commit changes. Render will normally deploy automatically; otherwise choose Manual Deploy > Deploy latest commit.
+3. Keep your current package.json, start command (npm start), and Render service. No paid services or keys required. Node 20+ recommended (your existing Render Node 26 is suitable).
+4. Open https://guess-it-together.onrender.com and refresh. Existing rooms will reset once at deployment because the server stores them in memory.
+5. The home screen should show 2,046 picture cards and 17 category decks.
 
-CARD INVENTORY
-Objects: 120
-Animals: 119
-Food: 109
-People & jobs: 120
-Flags: 150
-Actions: 120
-Movies & stories: 120
-Places: 120
-Car brands: 120
-Technology / Gadgets: 109
-Company logos: 120
-Games: 120
-Anime: 120
-Music – English: 120
-Music – Hindi: 120
-Music – Nepali: 119
-Total: 1,926 cards in 16 decks.
+WHAT CHANGED
+- All 1,926 V3 cards retained. 120 new vehicle-model cards in Guess the car brand (photos); all players see the car, only the clue giver sees the manufacturer. Classic Car brands remains available with original cards and visibility settings.
+- 17 category decks, all with at least 100 entries. 670 external photo/logo entries, 252 embedded pictures and 1,124 visual rebus entries. Real photos are fetched, not bundled.
+- Standard 500px thumbnails, alternate Wikipedia/Wikidata/Commons file lookup, licence checks and image-byte validation; downloaded photo served from the game server. No timer starts until a usable image or local card has been selected.
+- Broken images are automatically skipped while finding another card. If no valid photo is available after bounded retries, the timer pauses and the host can retry or switch category without losing scores or the room. The game never substitutes flags for place photos, or emoji cars for real car photos.
+- Active photos retained for the round; bounded cache and provider rate-limit backoff. Image credits shown on reveal.
+- Existing 2, 3 and 4 player rooms, timers up to 120 seconds, music language categories, same-room rematches, private answers, progressive difficulty, and anti-repetition remain.
 
-HOW REPEAT PREVENTION WORKS
-The server remembers every card shown (including skipped cards) in the current room. A host can play again or change categories without clearing this history. Cards recycle only after the selected pool is exhausted. Mixed and individual decks share history. Easy, medium and hard cards are prioritised based on the round; if that tier is exhausted, an unseen card from another tier is chosen. History is in memory: a new room, an expired room, or a Render restart begins a new history.
+TESTING AND LIMITATIONS
+Server integration tests used simulated valid image responses, invalid image responses and a total provider outage. All 252 embedded image cards verified. Actual Wikimedia networking was unavailable in the test environment; individual live photos and the full browser UI could not be verified. External photos may still be unavailable or mismatched, especially restricted logos or obscure models. If the provider is entirely unavailable the photo-only decks pause rather than start a broken round. Rebus and embedded cards do not depend on Wikimedia. No change to the live GitHub repository or Render service was made here.
 
-IMAGE NOTES
-Flag cards are bundled raster graphics rendered using Noto Color Emoji (Google Noto Emoji project: https://github.com/googlefonts/noto-emoji). Other cards include embedded images, emoji-based visual puzzles and 550 photo/logo entries that request images from Wikimedia on demand, using the existing source-credit and license checks. Wikimedia can return no qualifying image or be unavailable. Retry or pass that card. Live image availability and exact content were not individually verified; photo routes were tested with simulated responses. Music cards are song-title visual puzzles, not audio clips. Difficulty is editorial, not a measured popularity ranking.
-
-TESTING
-Server integration: 2, 3 and 4 players; private answers; shared movie pictures; scores; same-room rematches; progressive difficulty and refill; 150 flags without repetition across 16 completed matches and a category switch; new asset paths; photo and logo routes with simulated Wikimedia responses. JavaScript syntax checked for both server and client. Full browser verification was blocked by local-site browser policy; public hosting is not modified by this package.
+AFTER DEPLOYMENT
+Test Guess the car brand (photos), Places, Company logos, Technology / Gadgets, and an embedded category such as Flags. If the photo service is still unavailable, send the category, answer if shown, and the corresponding Render logs. Keep the previous server.js commit for rollback.
