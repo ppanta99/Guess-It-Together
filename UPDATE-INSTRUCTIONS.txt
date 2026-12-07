@@ -1,0 +1,36 @@
+GUESS IT TOGETHER — VERSION 3.0
+
+UPDATE YOUR EXISTING GAME
+1. Extract this ZIP.
+2. Back up your existing server.js in GitHub, then upload this replacement server.js to the repository root and commit changes.
+3. Render: Manual Deploy > Deploy latest commit (if automatic deployment is disabled).
+4. Open https://guess-it-together.onrender.com and refresh the browser.
+Only server.js needs replacing. The existing package.json, build command and start command stay unchanged. Existing rooms are cleared by the deployment.
+
+CARD INVENTORY
+Objects: 120
+Animals: 119
+Food: 109
+People & jobs: 120
+Flags: 150
+Actions: 120
+Movies & stories: 120
+Places: 120
+Car brands: 120
+Technology / Gadgets: 109
+Company logos: 120
+Games: 120
+Anime: 120
+Music – English: 120
+Music – Hindi: 120
+Music – Nepali: 119
+Total: 1,926 cards in 16 decks.
+
+HOW REPEAT PREVENTION WORKS
+The server remembers every card shown (including skipped cards) in the current room. A host can play again or change categories without clearing this history. Cards recycle only after the selected pool is exhausted. Mixed and individual decks share history. Easy, medium and hard cards are prioritised based on the round; if that tier is exhausted, an unseen card from another tier is chosen. History is in memory: a new room, an expired room, or a Render restart begins a new history.
+
+IMAGE NOTES
+Flag cards are bundled raster graphics rendered using Noto Color Emoji (Google Noto Emoji project: https://github.com/googlefonts/noto-emoji). Other cards include embedded images, emoji-based visual puzzles and 550 photo/logo entries that request images from Wikimedia on demand, using the existing source-credit and license checks. Wikimedia can return no qualifying image or be unavailable. Retry or pass that card. Live image availability and exact content were not individually verified; photo routes were tested with simulated responses. Music cards are song-title visual puzzles, not audio clips. Difficulty is editorial, not a measured popularity ranking.
+
+TESTING
+Server integration: 2, 3 and 4 players; private answers; shared movie pictures; scores; same-room rematches; progressive difficulty and refill; 150 flags without repetition across 16 completed matches and a category switch; new asset paths; photo and logo routes with simulated Wikimedia responses. JavaScript syntax checked for both server and client. Full browser verification was blocked by local-site browser policy; public hosting is not modified by this package.
