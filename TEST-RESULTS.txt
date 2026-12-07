@@ -1,28 +1,5 @@
-PASS 2,046 cards / 17 decks / all local pictures verified
-PASS 2 players, corrupt image rejected, photo shared and answer private, award and rotation
-PASS 3 players, corrupt image rejected, photo shared and answer private, award and rotation
-PASS 4 players, corrupt image rejected, photo shared and answer private, award and rotation
-PASS classic photo Car brands
-PASS classic photo Places
-PASS classic photo Company logos
-PASS classic photo Technology / Gadgets
-PASS automatic replacement without losing turn or score
-PASS same-room rematch without repeated flag
-PASS total provider outage: timer paused, retry, host switch, same room and turn
-PASS offline/local picture Objects
-PASS offline/local picture Animals
-PASS offline/local picture Food
-PASS offline/local picture People & jobs
-PASS offline/local picture Actions
-PASS offline/local picture Movies & stories
-PASS offline/local picture Flags
-PASS offline/local picture Games
-PASS offline/local picture Anime
-PASS offline/local picture Music – English
-PASS offline/local picture Music – Hindi
-PASS offline/local picture Music – Nepali
-All integration tests passed.
-Node syntax checks: passed for server.js and embedded app.js.
-Actual provider access: unavailable in this environment (DNS resolution failed).
-Browser end-to-end: blocked by browser administrator policy; not verified.
-The mock uses a fixture image, not actual photos; it verifies transport and game behavior only.
+Local syntax and API smoke tests passed.
+
+Notes:
+- Full live Wikimedia image verification was not possible in this environment.
+- The update focuses on exact page thumbnails first and stricter filtering for cars.
